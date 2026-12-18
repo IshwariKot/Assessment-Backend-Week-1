@@ -4,20 +4,22 @@ rootdir: /home/runner/work/Assessment-Backend-Week-1/Assessment-Backend-Week-1
 plugins: platformdirs-4.16.0
 collected 112 items
 
-days_api/test_api.py FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF [ 45%]
+days_api/test_api.py ..........................................FFFFFFFFF [ 45%]
 FFFFFFFFFFFFFFFFFFFFFF                                                   [ 65%]
 days_api/test_date_functions.py .......................................  [100%]
 
-======================== 73 failed, 39 passed in 0.24s =========================
+======================== 31 failed, 81 passed in 0.22s =========================
 ************* Module app
+days_api/app.py:55:0: C0325: Unnecessary parens after 'except' keyword (superfluous-parens)
+days_api/app.py:76:0: C0325: Unnecessary parens after 'except' keyword (superfluous-parens)
+days_api/app.py:17:0: C0116: Missing function or method docstring (missing-function-docstring)
+days_api/app.py:47:4: R1705: Unnecessary "elif" after "return", replace only that "elif" with "if" (no-else-return)
+days_api/app.py:75:8: W0621: Redefining name 'date' from outer scope (line 5) (redefined-outer-name)
+days_api/app.py:69:4: R1705: Unnecessary "elif" after "return", replace only that "elif" with "if" (no-else-return)
 days_api/app.py:5:0: W0611: Unused date imported from datetime (unused-import)
 days_api/app.py:7:0: W0611: Unused Response imported from flask (unused-import)
-days_api/app.py:7:0: W0611: Unused request imported from flask (unused-import)
-days_api/app.py:9:0: W0611: Unused convert_to_datetime imported from date_functions (unused-import)
-days_api/app.py:9:0: W0611: Unused get_day_of_week_on imported from date_functions (unused-import)
-days_api/app.py:9:0: W0611: Unused get_days_between imported from date_functions (unused-import)
 days_api/app.py:9:0: W0611: Unused get_current_age imported from date_functions (unused-import)
 
 -----------------------------------
-Your code has been rated at 8.11/10
+Your code has been rated at 8.64/10
 
