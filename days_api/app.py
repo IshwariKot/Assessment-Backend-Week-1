@@ -2,9 +2,9 @@
 
 # pylint: disable = no-name-in-module
 
-from datetime import datetime, date
+from datetime import datetime
 
-from flask import Flask, Response, request, jsonify
+from flask import Flask, request, jsonify
 
 from date_functions import (convert_to_datetime, get_day_of_week_on,
                             get_days_between, get_current_age)
@@ -15,6 +15,7 @@ app = Flask(__name__)
 
 
 def error_message(message, status_code):
+    """Abstracted error message"""
     return jsonify({"error": message}), status_code
 
 
@@ -46,18 +47,17 @@ def between():
 
     if not isinstance(data, dict):
         return error_message("Missing required data.", 400)
-    elif "first" not in data or "last" not in data:
+    if "first" not in data or "last" not in data:
         return error_message("Missing required data.", 400)
 
     try:
         first = convert_to_datetime(data["first"])
         last = convert_to_datetime(data["last"])
-    except (ValueError):
+    except ValueError:
         return error_message("Unable to convert value to datetime.", 400)
+    days_between = get_days_between(first, last)
 
-    between = get_days_between(first, last)
-
-    return jsonify({"days": between}), 200
+    return jsonify({"days": days_between}), 200
 
 
 @app.post("/weekday")
@@ -68,16 +68,16 @@ def weekday():
 
     if not isinstance(data, dict):
         return error_message("Missing required data.", 400)
-    elif "date" not in data:
+    if "date" not in data:
         return error_message("Missing required data.", 400)
 
     try:
         date = convert_to_datetime(data["date"])
-    except (ValueError):
+    except ValueError:
         return error_message("Unable to convert value to datetime.", 400)
 
-    weekday = get_day_of_week_on(date)
-    return jsonify({"weekday": weekday}), 200
+    date_weekday = get_day_of_week_on(date)
+    return jsonify({"weekday": date_weekday}), 200
 
 
 @app.get("/history")
@@ -109,10 +109,10 @@ def current_age():
     if birthdate is None:
         return error_message("Date parameter is required.", 400)
     try:
-        current_age = get_current_age(birthdate)
+        age = get_current_age(birthdate)
     except TypeError:
         return error_message("Value for date parameter is invalid.", 400)
-    return jsonify({"current_age": current_age}), 200
+    return jsonify({"current_age": age}), 200
 
 
 # Main
