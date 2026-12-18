@@ -39,7 +39,7 @@ def index():
 
 
 @app.post("/between")
-def get_dates_between():
+def between():
     """Returns days between two dates"""
     add_to_history(request)
     data = request.get_json(silent=True)
@@ -61,7 +61,7 @@ def get_dates_between():
 
 
 @app.post("/weekday")
-def get_weekday():
+def weekday():
     """Returns the weekday of the given date"""
     add_to_history(request)
     data = request.get_json(silent=True)
@@ -78,6 +78,41 @@ def get_weekday():
 
     weekday = get_day_of_week_on(date)
     return jsonify({"weekday": weekday}), 200
+
+
+@app.get("/history")
+def history():
+    """Return API request history"""
+    number = request.args.get("number", 5)
+    try:
+        number = int(number)
+    except ValueError:
+        return error_message("Number must be an integer between 1 and 20.", 400)
+    if 1 <= number <= 20:
+        add_to_history(request)
+        history_records = app_history[::-1][:number]
+        return jsonify(history_records), 200
+    return error_message("Number must be an integer between 1 and 20.", 400)
+
+
+@app.delete("/history")
+def delete_history():
+    """Delete requests from history"""
+    clear_history()
+    return jsonify({"status": "History cleared"}), 200
+
+
+@app.get("/current_age")
+def current_age():
+    """Returns current age, given a birthdate"""
+    birthdate = request.args.get("date")
+    if birthdate is None:
+        return error_message("Date parameter is required.", 400)
+    try:
+        current_age = get_current_age(birthdate)
+    except TypeError:
+        return error_message("Value for date parameter is invalid.", 400)
+    return jsonify({"current_age": current_age}), 200
 
 
 # Main
